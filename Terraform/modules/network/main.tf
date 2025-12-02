@@ -1,19 +1,3 @@
-terraform {
-  required_version = ">= 1.6.0"
-
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 5.0"
-    }
-  }
-}
-
-provider "aws" {
-  region  = var.region
-  profile = "sandbox"        
-}
-
 data "aws_availability_zones" "available" {
   state = "available"
 }
@@ -65,7 +49,6 @@ resource "aws_route_table_association" "public_az1_assoc" {
   subnet_id      = aws_subnet.public_az1.id
   route_table_id = aws_route_table.public.id
 }
-
 
 resource "aws_subnet" "private_az1" {
   vpc_id            = aws_vpc.main.id
